@@ -2,11 +2,11 @@
 
 namespace Courses.Controllers
 {
-    public class CourseController : Controller
+    public class CoursesController : Controller
     {
         public IActionResult Index()
         {
-            return Content("INdex");
+            return View();
         }
         
         public IActionResult Details(string id)
