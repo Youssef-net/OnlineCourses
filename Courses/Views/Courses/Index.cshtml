@@ -1,0 +1,33 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<h1 style="margin: 20px">I nostri corsi</h1>
+
+@for (int i = 1; i <= 10; i++)
+{
+    <div style="margin-bottom: 20px;"class="row">
+        <div class="col-md-1">
+            <img src="~/logo.svg" alt="logo" width="50" />
+        </div>
+        <div class="col-md-5">
+            <h2>Titolo del corso @i</h2>
+            <author>di Nome Autore</author>
+        </div>
+        <div class="col-md-2">
+            <img src="~/icons8-star-48.png" alt="Alternate Text" width="20px"/>
+            <img src="~/icons8-star-48.png" alt="Alternate Text" width="20px"/>
+            <img src="~/icons8-star-48.png" alt="Alternate Text" width="20px"/>
+            <img src="~/icons8-star-48.png" alt="Alternate Text" width="20px"/>
+            <img src="~/icons8-star-half-empty-48.png" alt="Alternate Text" width="20px"/>
+        </div>
+        <div class="col-md-2">
+            EUR 10,99<br/><s>EUR 12,99</s>
+        </div>
+        <div class="col-md-2">
+            <a class="btn btn-outline-primary" asp-action="Details" asp-route-id="3">Dettagli corso</a>
+        </div>
+    </div>
+}
