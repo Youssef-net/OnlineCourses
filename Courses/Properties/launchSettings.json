@@ -24,7 +24,7 @@
       "launchBrowser": true,
       "applicationUrl": "https://localhost:7197;https://0.0.0.0:7197;http://localhost:5023",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
+        "ASPNETCORE_ENVIRONMENT": "Production"
       }
     },
     "IIS Express": {

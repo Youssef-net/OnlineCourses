@@ -1,33 +1,45 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
+﻿@model List<CourseViewModel>
 
-<h1 style="margin: 20px">I nostri corsi</h1>
 
-@for (int i = 1; i <= 10; i++)
+<h1 style="margin: 20px">@ViewData["Title"]</h1>
+
+@foreach(CourseViewModel course in Model)
 {
     <div style="margin-bottom: 20px;"class="row">
         <div class="col-md-1">
-            <img src="~/logo.svg" alt="logo" width="50" />
+            <img src="@Url.Content(course.ImagePath)" alt="logo" width="50" />
         </div>
         <div class="col-md-5">
-            <h2>Titolo del corso @i</h2>
-            <author>di Nome Autore</author>
+            <h2>@course.Title</h2>
+            <author>@course.Author</author>
         </div>
         <div class="col-md-2">
-            <img src="~/icons8-star-48.png" alt="Alternate Text" width="20px"/>
-            <img src="~/icons8-star-48.png" alt="Alternate Text" width="20px"/>
-            <img src="~/icons8-star-48.png" alt="Alternate Text" width="20px"/>
-            <img src="~/icons8-star-48.png" alt="Alternate Text" width="20px"/>
-            <img src="~/icons8-star-half-empty-48.png" alt="Alternate Text" width="20px"/>
+            @for(int i = 1; i <= 5; i++)
+            {
+                if (course.Rating >= i)
+                {
+                    <img src="~/icons8-star-filled.png" alt="Alternate Text" width="20px" />
+                }
+                else if (course.Rating > i -1)
+                {
+                    <img src="~/icons8-star-half-empty.png" alt="Alternate Text" width="20px" />
+                }
+                else
+                {
+                    <img src="~/icons8-star-empty.png" alt="Alternate Text" width="20px" />
+                }
+            }
+            
         </div>
         <div class="col-md-2">
-            EUR 10,99<br/><s>EUR 12,99</s>
+            @course.CurrentPrice
+            @if(!course.CurrentPrice.Equals(course.FullPrice))
+            {
+                <br><s>@course.FullPrice</s>
+            }
         </div>
         <div class="col-md-2">
-            <a class="btn btn-outline-primary" asp-action="Details" asp-route-id="3">Dettagli corso</a>
+            <a class="btn btn-outline-primary" asp-action="Details" asp-route-id="@course.Id">Dettagli corso</a>
         </div>
     </div>
 }

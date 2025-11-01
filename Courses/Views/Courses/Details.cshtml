@@ -1,0 +1,73 @@
+﻿@model CourseDetailViewModel
+@section Styles {
+    <link rel="stylesheet" href="~/css/CourseDetail.css" asp-append-version="true" />
+}
+<section class="course-info">
+    <div class="row">
+        <div class="col-md-9">
+            <h1>@ViewBag.Title</h1>
+        </div>
+        <div class="cold-md-3 d-flex align-items-end">
+            <a href="#" class="btn btn-warning btn-lg btn-block subscribe-course">Iscriviti</a>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-9">
+            <p>@Model.Description</p>
+        </div>
+        <div class="col-md-3">
+            <aside>
+                <author>di @Model.Author</author>
+                <div class="rating" title="@Model.Rating">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        if (Model.Rating >= i)
+                        {
+                            <img src="~/icons8-star-filled.png" alt="Alternate Text" width="20px" />
+                        }
+                        else if (Model.Rating > i - 1)
+                        {
+                            <img src="~/icons8-star-half-empty.png" alt="Alternate Text" width="20px" />
+                        }
+                        else
+                        {
+                            <img src="~/icons8-star-empty.png" alt="Alternate Text" width="20px" />
+                        }
+                    }
+                </div>
+                <div class="col-md-2">
+                    @Model.CurrentPrice
+                    @if (!Model.CurrentPrice.Equals(Model.FullPrice))
+                    {
+                        <br><s>@Model.FullPrice</s>
+                    }
+                </div>
+                <img src="@Url.Content(Model.ImagePath)" alt="Immagine corso" width="50"/>
+            </aside>
+        </div>
+    </div>
+</section>
+<section class="course-lessons">
+    <h2>Lezioni (@Model.Lessons.Count)</h2>
+    <hr>
+    @foreach (var lesson in Model.Lessons)
+    {
+            <div class="row">
+                <div class="col-md-9 d-flex align-items-center">
+                <a href="#">@lesson.Title</a>
+                </div>
+                <div class="col-md-3 d-flex align-items-center lesson-duration">
+                <i class="fa-regular fa-clock"><time>@lesson.Duration.ToString("m'm\u00A0's's'")</time></i>
+                </div>
+            </div>
+        <hr>
+    }
+    <div class="row course-duration">
+        <div class="col-md-9 d-flex align-items-center">
+            Totale
+        </div>
+        <div class="col-md-3 d-flex align-items-center">
+            <i class="fa-regular fa-clock"><time>@Model.TotalCourseDuration.ToString("m'm\u00A0's's'")</time></i>
+        </div>
+    </div>
+</section>

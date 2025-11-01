@@ -1,17 +1,27 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Courses.Models.Services.Application;
+using Courses.Models.ViewModels;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Courses.Controllers
 {
     public class CoursesController : Controller
     {
-        public IActionResult Index()
+        private readonly ICourseService courseService;
+        public CoursesController(ICourseService courseService)
         {
-            return View();
+            this.courseService = courseService;
         }
-        
-        public IActionResult Details(string id)
+        public async Task<IActionResult> IndexAsync()
         {
-            return Content($"DetailIDs {id}");
+            ViewData["Title"] = "Catalogo corsi";
+            List<CourseViewModel> courses = await courseService.GetAllCoursesAsync();
+            return View(courses);
+        }
+        public async Task<IActionResult> DetailsAsync(int id)
+        {
+            CourseDetailViewModel course = await courseService.GetCourseByIdAsync(id);
+            ViewBag.Title = course.Title;
+            return View(course);
         }
     }
 }
